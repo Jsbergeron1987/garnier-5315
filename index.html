@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5315-5319 Garnier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE haut de gamme et sobre, comme un dossier d'architecte remis a un acheteur
+   IDEA la planche de presentation d'architecte : rendu en grand, cartouche, legendes fines
+   PICTURE le rendu conceptuel du projet a pleine largeur, en lent panoramique en attendant le survol 3D
+   COLOUR blanc, anthracite #1f2326 en bandes pleines, accent unique cuivre #a8653a pour l'appel a l'action
+   TYPE Jost 300/500 pour l'adresse et les titres, Inter pour le texte
+   LAYOUT laptop : bande titre et prix, rendu pleine largeur, cartouche de chiffres ; telephone : titre, prix, rendu, bouton */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1f2326,#ecebe8);--soft:light-dark(#5f6468,#a3a7aa);--line:light-dark(#e3e3e0,#2b2f32);--panel:light-dark(#f4f4f2,#1b1e20);--char:#1f2326;--cu:#a8653a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Jost,Inter,sans-serif;font-weight:300;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:16px}
+h3{font-size:21px;font-weight:500;letter-spacing:0;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit}
+.soft{color:var(--soft)}
+.band{padding-block:clamp(40px,5vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{background:#f1e3d6;color:#3b2414;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.tbd{display:inline-block;border:1.5px dashed var(--cu);border-radius:5px;padding:0 7px;color:var(--cu);font:600 .82em Inter,sans-serif;white-space:nowrap;vertical-align:.1em}
+.dark .tbd{color:#e0a47c;border-color:#e0a47c}
+nav{position:sticky;top:0;z-index:5;background:var(--char);color:#fff;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font:500 18px Jost,sans-serif;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:#d9dadb;padding:6px 0}
+nav a:hover{color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:28px}
+.top h1{font-size:clamp(42px,6.4vw,88px)}
+.lede{font-size:clamp(18px,1.6vw,21px);margin:16px 0 0;color:var(--soft);max-width:34ch}
+.price{text-align:right}
+.price span{display:block;font-size:14px;color:var(--soft)}
+.price strong{display:block;font:400 clamp(36px,4.4vw,56px)/1 Jost,sans-serif;white-space:nowrap;margin:4px 0 16px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--cu);color:#fff;text-decoration:none;font:600 16px Inter,sans-serif;border:0;cursor:pointer}
+.cta:hover{filter:brightness(1.08)}
+.cta:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:3px solid var(--cu);outline-offset:3px}
+.hero{position:relative;overflow:hidden;aspect-ratio:16/8;max-height:78vh;background:#f6f4f1;margin:0}
+.hero img{width:100%;height:100%;object-fit:cover;transform-origin:45% 50%;animation:pan 26s ease-in-out infinite alternate}
+@keyframes pan{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.12) translateX(-3%)}}
+.hero figcaption{position:absolute;left:max(5vw,16px);bottom:14px;font-size:13px;color:#2a2d30;background:rgba(255,255,255,.88);padding:6px 10px;border-radius:6px;max-width:calc(100% - 32px)}
+.cart{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));border-top:1px solid var(--ink)}
+.cart div{padding:18px 16px 18px 0;border-bottom:1px solid var(--line)}
+.cart span{display:block;font-size:14px;color:var(--soft)}
+.cart strong{font:400 24px/1.2 Jost,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.dark{background:var(--char);color:#ecebe8}
+.dark .soft{color:#a9adb0}
+.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.unit{background:var(--bg);padding:22px}
+.unit.ph{background:var(--panel)}
+.unit h3{font-size:23px;font-weight:300}
+.unit ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.done{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.done li{padding:14px 0;border-bottom:1px solid #3a3f43;display:grid;grid-template-columns:22px 1fr;gap:10px}
+.done li::before{content:"";width:12px;height:7px;border-left:2px solid #e0a47c;border-bottom:2px solid #e0a47c;transform:rotate(-45deg);margin-top:7px}
+.calc{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.calc table{width:100%;border-collapse:collapse;font-size:16px}
+.calc td{padding:14px 18px;border-bottom:1px solid var(--line)}
+.calc td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc tr.tot td{background:var(--panel);font-weight:600}
+.calc caption{caption-side:bottom;text-align:left;padding:12px 18px;font-size:14px;color:var(--soft)}
+.gal{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:start}
+.gal figure{margin:0}
+.gal img,.gal .ph{aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:8px}
+.gal .ph{background:var(--bg);border:1px dashed var(--line);display:grid;place-items:center;text-align:center;padding:10px;font-size:14px;color:var(--soft)}
+.gal figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#ok{display:none;padding:14px;border-radius:8px;background:var(--panel);border-left:3px solid var(--cu)}
+.who strong{display:block;font:400 26px Jost,sans-serif}
+footer{background:var(--char);color:#c9cbcd;font-size:14px}
+footer p{max-width:none;margin:0 0 6px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.price{text-align:left}.units{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.hero{aspect-ratio:4/3}}
+@media(max-width:600px){.done{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr)}.gal .wide{grid-column:auto;grid-row:auto}.gal .wide img{aspect-ratio:16/9;height:auto}.row{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}.hero figcaption{position:static;max-width:none;border-radius:0}.hero{aspect-ratio:auto}.hero img{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections">
+  <b>5315-5319 Garnier</b>
+  <a href="#vision">Le projet</a>
+  <a href="#fait">Déjà fait</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#courtiers">Courtiers</a>
+  <a href="#dossier">Dossier</a>
+</nav>
+
+<header class="band" style="padding-bottom:0">
+  <div class="wrap top">
+    <div>
+      <h1>5315-5319, rue&nbsp;Garnier</h1>
+      <p class="lede">Penthouse avec terrasse sur le Plateau, projet prêt à bâtir. Une maison de ville neuve, avec deux revenus.</p>
+    </div>
+    <div class="price">
+      <span>Prix demandé, vente par le propriétaire</span>
+      <strong>1 295 000 $</strong>
+      <a class="cta" href="#dossier">Obtenir le dossier complet</a>
+    </div>
+  </div>
+</header>
+
+<figure class="hero">
+  <img src="img/facade.jpg" alt="Rendu conceptuel de la façade sur la rue Garnier : brique pâle, balcons en fer forgé, troisième étage ajouté en retrait">
+  <figcaption>Rendu conceptuel, façade sur la rue Garnier.</figcaption>
+</figure>
+
+<section class="band" style="padding-top:28px">
+  <div class="wrap cart">
+    <div><span>Unités</span><strong>3</strong></div>
+    <div><span>Unité du haut</span><strong>Penthouse sur 3 niveaux</strong></div>
+    <div><span>Au toit</span><strong>Terrasse de 303 pi² avec spa</strong></div>
+    <div><span>Stationnement</span><strong>2 places prévues au plan</strong></div>
+    <div><span>Immeuble actuel</span><strong>1910, vacant</strong></div>
+    <div><span>Superficie intérieure</span><strong>3 153 pi²</strong><span>selon les plans, sous-sol exclu</span></div>
+  </div>
+</section>
+
+<section class="band" id="vision" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2>Habiter le haut, louer le bas</h2>
+      <p>Le projet ajoute un troisième étage et agrandit l'immeuble de 18 pieds vers l'arrière. En haut, un penthouse de 1 727,8 pi² avec 3 chambres, 3 salles de bain, une mezzanine et une terrasse au toit de 303 pi² avec spa et pergola. En bas, deux logements qui paient une bonne partie de l'hypothèque.</p>
+      <p>Une rue résidentielle à deux minutes du parc Laurier, de l'avenue Laurier et des pistes cyclables, avec le Mont-Royal tout près.</p>
+      <p>Ce que l'acheteur évite : 15 à 18 mois d'architecture, de comité d'urbanisme et de démarches de permis. Le chantier peut démarrer dès la délivrance du permis.</p>
+    </div>
+    <div class="units">
+      <div class="unit"><h3>Rez-de-chaussée</h3><div class="soft">Logement locatif</div><ul><li>885 pi²</li></ul></div>
+      <div class="unit"><h3>2e étage</h3><div class="soft">Logement locatif</div><ul><li>540 pi²</li></ul></div>
+      <div class="unit ph"><h3>Penthouse</h3><div class="soft">2e, 3e et mezzanine</div><ul><li>1 727,8 pi² sur trois niveaux : 504 au 2e, 905,2 au 3e, 318,6 en mezzanine</li><li>3 chambres, dont la principale avec walk-in</li><li>3 salles de bain</li><li>Mezzanine salon ou salle de jeux</li><li>Terrasse au toit de 303 pi² : spa, pergola, bacs à fleurs</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="fait">
+  <div class="wrap two">
+    <div>
+      <h2>Le travail long est fait</h2>
+      <p class="soft">Les plans, les études et les démarches auprès de la Ville sont remis à l'acheteur qualifié avec le dossier.</p>
+    </div>
+    <ul class="done">
+      <li>Plans d'architecte complets, Gabriel Rousseau architecte</li>
+      <li>Plans de structure</li>
+      <li>Démarches CCU et PIIA franchies</li>
+      <li>Demande de permis n° 3003605578, en voie de délivrance</li>
+      <li>Études environnementales Phase 1 et Phase 2</li>
+      <li>Analyse d'amiante</li>
+      <li>Permis d'excavation non requis</li>
+      <li>Immeuble vacant, aucun dossier au TAL</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="galerie" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Galerie</h2>
+    <div class="gal">
+      <figure class="wide"><img src="img/facade.jpg" alt="Rendu conceptuel, façade sur la rue Garnier"><figcaption>Façade sur Garnier, rendu conceptuel</figcaption></figure>
+      <figure><img src="img/cour.jpg" alt="Rendu conceptuel, arrière et cour"><figcaption>Arrière et cour, rendu conceptuel</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="courtiers">
+  <div class="wrap two">
+    <div>
+      <h2>Courtiers et agences</h2>
+      <p>L'immeuble est offert en vente directe par le propriétaire. Les courtiers qui accompagnent un acheteur sont rétribués.</p>
+      <p>Rétribution au courtier collaborateur : <strong>2 %</strong> du prix de vente.</p>
+    </div>
+    <div>
+      <h3>Le dossier technique comprend</h3>
+      <p class="soft">Plans d'architecte et de structure, permis, études environnementales, analyse d'amiante, soumissions par corps de métier, budget de construction d'une page. Remis sur demande à l'acheteur qualifié.</p>
+      <a class="cta" href="#dossier" style="margin-top:8px">Demander le dossier</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dossier">
+  <div class="wrap two">
+    <div class="who">
+      <h2>Obtenir le dossier complet</h2>
+      <p>Visites sur rendez-vous.</p>
+      <strong>Jean-Sebastien Bergeron</strong>
+      <div>Propriétaire</div>
+      <div><a href="tel:+15142998440">514-299-8440</a></div>
+          </div>
+    <form id="f">
+      <div class="row">
+        <label for="nom">Nom<input id="nom" required autocomplete="name"></label>
+        <label for="tel">Téléphone<input id="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label for="mail">Courriel<input id="mail" type="email" required autocomplete="email"></label>
+      <label for="qui">Vous êtes<select id="qui"><option>Acheteur sans courtier</option><option>Acheteur avec courtier</option><option>Courtier ou agence</option></select></label>
+      <label for="msg">Message<textarea id="msg" rows="3"></textarea></label>
+      <button class="cta" type="submit" style="justify-self:start">Envoyer la demande</button>
+      <div id="ok" role="status">Votre logiciel de courriel s'ouvre avec la demande prête à envoyer. Sinon, appelez au 514-299-8440.</div>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <p>5315-5319, rue Garnier, Montréal. Vente par le propriétaire.</p>
+    <p>Les rendus sont conceptuels et non contractuels. Superficies selon les plans d'architecte, révision 8 du 12 octobre 2026, sous-sol exclu. Stationnements prévus au plan, attestation de la Ville en attente. Le statut du permis est celui en vigueur à la date de publication.</p>
+  </div>
+</footer>
+
+<script>
+{
+const f=document.getElementById('f');
+const to=['js.bergeron','bergerongagne.ca'].join('@');
+f.addEventListener('submit',e=>{e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const body=['Nom : '+v('nom'),'Téléphone : '+v('tel'),'Courriel : '+v('mail'),'Profil : '+v('qui'),'',v('msg')].join('\n');
+location.href='mailto:'+to+'?subject='+encodeURIComponent('Dossier 5315-5319 Garnier - '+v('qui'))+'&body='+encodeURIComponent(body);
+document.getElementById('ok').style.display='block'});
+}
+</script>
+</body>
+</html>
